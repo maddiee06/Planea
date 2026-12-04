@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="logo-icono.svg">
+    <title>Explorar planes | PLANEA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Abril+Fatface&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body data-page="explorar">
+
+<div id="navbar"></div>
+
+<main>
+    <!-- ENCABEZADO + BUSCADOR -->
+    <section class="page-header py-5">
+        <div class="container">
+            <span class="eyebrow">Explorar</span>
+            <h1 class="fw-bold mt-1 mb-2">Encuentra tu próximo plan</h1>
+            <p class="text-secondary mb-4">Descubre actividades creadas por la comunidad y únete según los cupos disponibles.</p>
+
+            <div class="card-planea p-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-lg-5">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                            <input type="search" id="busqueda" class="form-control border-start-0 ps-0" placeholder="Buscar por nombre, lugar o descripción..." aria-label="Buscar planes">
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <select id="filtroPrecio" class="form-select" aria-label="Filtrar por precio">
+                            <option value="todos">Todo precio</option>
+                            <option value="gratis">Solo gratis</option>
+                            <option value="pago">Con costo</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <select id="ordenPlanes" class="form-select" aria-label="Ordenar">
+                            <option value="proximos">Más próximos</option>
+                            <option value="recientes">Más recientes</option>
+                            <option value="precioAsc">Menor precio</option>
+                            <option value="precioDesc">Mayor precio</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-check form-switch ms-lg-2 mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="soloProximos" checked>
+                            <label class="form-check-label small fw-semibold" for="soloProximos">Ocultar finalizados</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS + RESULTADOS -->
+    <section class="py-4">
+        <div class="container">
+            <div class="d-flex gap-2 scroll-x pb-2 mb-3" id="filtrosCategoria" role="group" aria-label="Filtrar por categoría"></div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="fw-semibold text-dark-purple" id="contadorResultados">Cargando planes...</span>
+                <button type="button" class="btn btn-link btn-sm text-decoration-none" id="limpiarFiltros"><i class="bi bi-arrow-counterclockwise me-1"></i>Limpiar filtros</button>
+            </div>
+
+            <div id="avisoDemo"></div>
+            <div id="listaPlanes" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+        </div>
+    </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

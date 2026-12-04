@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="logo-icono.svg">
+    <title>Crear plan | PLANEA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Abril+Fatface&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body data-page="crear-plan">
+
+<div id="navbar"></div>
+
+<main>
+    <section class="page-header py-5">
+        <div class="container">
+            <span class="eyebrow" id="eyebrowFormulario">Crea tu experiencia</span>
+            <h1 class="fw-bold mt-1 mb-2" id="tituloFormulario">Nuevo plan</h1>
+            <p class="text-secondary mb-0" id="subtituloFormulario" style="max-width:640px;">
+                Completa los detalles y elige si quieres compartirlo con toda la comunidad o solo con tu grupo.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- FORMULARIO -->
+                <div class="col-lg-8">
+                    <form id="formPlan" class="needs-validation" novalidate>
+
+                        <!-- 1. Información básica -->
+                        <div class="card-planea p-4 p-md-5 mb-4">
+                            <div class="form-seccion-titulo">
+                                <span class="num">1</span>
+                                <h2 class="h5 fw-bold mb-0">Información básica</h2>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label" for="nombrePlan">¿Cómo se llama tu plan?</label>
+                                <input type="text" id="nombrePlan" class="form-control" placeholder="Ej. Noche de películas y pizza" minlength="3" maxlength="60" required>
+                                <div class="invalid-feedback">Ingresa un nombre de 3 a 60 caracteres.</div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="categoriaPlan">Categoría</label>
+                                    <select id="categoriaPlan" class="form-select" required>
+                                        <option value="">Cargando categorías...</option>
+                                    </select>
+                                    <div class="invalid-feedback">Selecciona una categoría.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="lugarPlan">Lugar / Ubicación</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                                        <input type="text" id="lugarPlan" class="form-control" placeholder="Ej. Vivero Forestal, Casa de amigos..." minlength="2" maxlength="100" required>
+                                        <div class="invalid-feedback">Ingresa un lugar válido.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="d-flex justify-content-between">
+                                    <label class="form-label" for="descripcionPlan">Descripción del plan</label>
+                                    <small class="text-secondary" id="contadorDescripcion">0/300</small>
+                                </div>
+                                <textarea id="descripcionPlan" class="form-control" rows="4" minlength="10" maxlength="300" placeholder="Cuéntanos qué tienen pensado hacer, qué llevar, etc..." required></textarea>
+                                <div class="invalid-feedback">La descripción debe tener entre 10 y 300 caracteres.</div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Fecha, cupos y presupuesto -->
+                        <div class="card-planea p-4 p-md-5 mb-4">
+                            <div class="form-seccion-titulo">
+                                <span class="num">2</span>
+                                <h2 class="h5 fw-bold mb-0">Cuándo y cuántos</h2>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="fechaPlan">Fecha</label>
+                                    <input type="date" id="fechaPlan" class="form-control" required>
+                                    <div class="invalid-feedback">Elige una fecha de hoy en adelante.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="horaPlan">Hora</label>
+                                    <input type="time" id="horaPlan" class="form-control" required>
+                                    <div class="invalid-feedback">Ingresa una hora válida.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="cuposPlan">Límite de participantes</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="bi bi-people"></i></span>
+                                        <input type="number" id="cuposPlan" class="form-control" min="1" max="100" placeholder="Ej. 10" required>
+                                        <div class="invalid-feedback">Entre 1 y 100 cupos.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="presupuestoPlan">Presupuesto estimado por persona</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text">S/</span>
+                                        <input type="number" id="presupuestoPlan" class="form-control" min="0" max="100000" step="0.01" placeholder="0 si es gratis" required>
+                                        <div class="invalid-feedback">Ingresa un monto entre 0 y 100 000.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Visibilidad -->
+                        <div class="card-planea p-4 p-md-5 mb-4">
+                            <div class="form-seccion-titulo">
+                                <span class="num">3</span>
+                                <h2 class="h5 fw-bold mb-0">¿Cómo quieres compartir este plan?</h2>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6 plan-type-option">
+                                    <input type="radio" class="btn-check" name="tipoPlan" id="planPublico" value="publico" checked>
+                                    <label for="planPublico" class="btn w-100 text-start p-3">
+                                        <span class="selection-mark"><i class="bi bi-check-circle-fill text-primary"></i></span>
+                                        <div class="fw-bold mb-1"><i class="bi bi-globe2 me-2 text-primary"></i>Público</div>
+                                        <small class="text-secondary">Toda la comunidad podrá descubrir tu plan e inscribirse.</small>
+                                    </label>
+                                </div>
+                                <div class="col-md-6 plan-type-option">
+                                    <input type="radio" class="btn-check" name="tipoPlan" id="planPrivado" value="privado">
+                                    <label for="planPrivado" class="btn w-100 text-start p-3">
+                                        <span class="selection-mark"><i class="bi bi-check-circle-fill text-primary"></i></span>
+                                        <div class="fw-bold mb-1"><i class="bi bi-lock-fill me-2 text-primary"></i>Privado</div>
+                                        <small class="text-secondary">No aparece en Explorar; solo quien tenga el enlace podrá verlo.</small>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="personasPrivado" class="mt-3 p-3 bg-soft rounded-4 d-none">
+                                <div class="d-flex align-items-center gap-2 mb-3">
+                                    <i class="bi bi-people-fill text-primary"></i>
+                                    <span class="fw-semibold text-dark-purple small">¿Con quién será tu plan?</span>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-4 grupo-option">
+                                        <input type="radio" class="btn-check" name="grupoPrivado" id="grupoPareja" value="Pareja">
+                                        <label class="btn btn-outline-primary w-100 text-center" for="grupoPareja"><i class="bi bi-heart-fill d-block mb-1"></i>Pareja</label>
+                                    </div>
+                                    <div class="col-4 grupo-option">
+                                        <input type="radio" class="btn-check" name="grupoPrivado" id="grupoFamilia" value="Familia">
+                                        <label class="btn btn-outline-primary w-100 text-center" for="grupoFamilia"><i class="bi bi-house-heart-fill d-block mb-1"></i>Familia</label>
+                                    </div>
+                                    <div class="col-4 grupo-option">
+                                        <input type="radio" class="btn-check" name="grupoPrivado" id="grupoAmigos" value="Amigos">
+                                        <label class="btn btn-outline-primary w-100 text-center" for="grupoAmigos"><i class="bi bi-people-fill d-block mb-1"></i>Amigos</label>
+                                    </div>
+                                </div>
+                                <div id="grupoPrivadoFeedback" class="text-danger small mt-2 d-none">Escoge si es para pareja, familia o amigos.</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column-reverse flex-sm-row justify-content-end gap-2">
+                            <a href="mis-planes.html" class="btn btn-light btn-lg rounded-pill px-4" id="btnCancelar">Cancelar</a>
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5" id="btnGuardar">
+                                <i class="bi bi-check-circle me-2"></i><span id="textoBotonGuardar">Publicar plan</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- VISTA PREVIA -->
+                <div class="col-lg-4">
+                    <div class="panel-sticky">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <i class="bi bi-eye text-primary"></i>
+                            <span class="fw-bold text-dark-purple">Vista previa</span>
+                        </div>
+                        <div id="vistaPrevia"></div>
+                        <p class="small text-secondary mt-3 mb-0"><i class="bi bi-lightbulb me-1 text-primary"></i>Así verán tu plan las demás personas.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="Planea">
+  <title>Planea</title>
+  <g fill="#5B3FB3"><path d="M92.0 8.0L97.0 60.0L113.2 50.8L104.0 67.0L144.0 72.0L104.0 77.0L113.2 93.2L97.0 84.0L92.0 118.0L87.0 84.0L70.8 93.2L80.0 77.0L40.0 72.0L80.0 67.0L70.8 50.8L87.0 60.0Z"/><path d="M152.0 21.0L154.8 33.2L167.0 36.0L154.8 38.8L152.0 51.0L149.2 38.8L137.0 36.0L149.2 33.2Z"/><path d="M28.0 109.0L30.5 119.5L41.0 122.0L30.5 124.5L28.0 135.0L25.5 124.5L15.0 122.0L25.5 119.5Z"/><path d="M130 90C176 126 132 190 8 190C104 174 146 140 130 90Z"/><path d="M52 134C80 144 110 135 123 108C118 136 90 152 52 134Z"/></g>
+  <text x="196" y="150" font-family="'Abril Fatface', Georgia, serif" font-size="104" letter-spacing="9" fill="#2D1B69">Planea</text>
+</svg>

@@ -1,0 +1,56 @@
+/* =========================================================
+   PLANEA — Páginas de autenticación (login / registro)
+   Usa la misma paleta de estilos.css
+========================================================= */
+.auth-layout { min-height: 100vh; }
+
+/* Panel de marca con imagen de fondo y capa de la paleta encima */
+.auth-aside {
+    --auth-imagen: url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80");
+    background:
+        linear-gradient(165deg, rgba(139, 111, 212, .55) 0%, rgba(45, 27, 105, .82) 55%, rgba(26, 15, 66, .95) 100%),
+        var(--auth-imagen) center / cover no-repeat;
+    color: var(--crema);
+    position: relative;
+    overflow: hidden;
+}
+.auth-aside-registro {
+    --auth-imagen: url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1400&q=80");
+}
+.auth-aside h1, .auth-aside h2 { color: var(--crema); }
+.auth-aside p { color: rgba(233, 226, 251, .85); }
+.auth-aside .auth-brand { color: var(--crema); text-decoration: none; font-family: var(--fuente-titulos); font-weight: 600; font-size: 1.5rem; }
+.auth-aside .auth-brand .brand-icon-box { background: linear-gradient(135deg, var(--rosa), var(--malva)) !important; color: var(--noche) !important; }
+.auth-aside .auth-beneficio {
+    display: flex; gap: .85rem; align-items: flex-start;
+    background: rgba(233, 226, 251, .1);
+    border: 1px solid rgba(233, 226, 251, .18);
+    border-radius: 1.1rem; padding: .95rem 1.05rem;
+    backdrop-filter: blur(8px);
+}
+.auth-aside .auth-beneficio i {
+    font-size: 1.15rem; width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--rosa); color: var(--noche);
+}
+
+.auth-card { max-width: 480px; width: 100%; }
+.auth-card-lg { max-width: 560px; }
+
+.logo-auth { color: var(--indigo); font-family: var(--fuente-titulos); font-weight: 600; text-decoration: none; font-size: 1.4rem; display: inline-flex; align-items: center; gap: .55rem; }
+
+.btn-planea {
+    background: linear-gradient(135deg, var(--malva) -40%, var(--ciruela) 60%);
+    color: var(--crema); border: 0; font-weight: 600;
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn-planea:hover { background: var(--indigo); color: var(--crema); box-shadow: 0 10px 22px rgba(91, 63, 179, .3); transform: translateY(-1px); }
+.btn-planea:disabled { background: #A895DD; color: var(--crema); }
+.link-planea { color: var(--malva); font-weight: 600; text-decoration: none; }
+.link-planea:hover { color: var(--ciruela); text-decoration: underline; }
+
+.input-icono { position: relative; }
+.input-icono > i { position: absolute; left: 1rem; top: 1.6rem; transform: translateY(-50%); color: var(--rosa); pointer-events: none; }
+.input-icono .form-control { padding-left: 2.7rem; }
+.input-icono .toggle-pass { position: absolute; right: .5rem; top: 1.6rem; transform: translateY(-50%); border: 0; background: transparent; color: var(--malva); }
+.input-icono .form-control.is-invalid, .was-validated .input-icono .form-control:invalid { background-position: right 2.5rem center; }

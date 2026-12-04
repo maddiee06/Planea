@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="logo-icono.svg">
+    <title>Crear cuenta | PLANEA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Abril+Fatface&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body data-page="registro">
+<main class="container-fluid">
+    <div class="row auth-layout">
+
+        <!-- PANEL DE MARCA -->
+        <aside class="col-lg-5 auth-aside auth-aside-registro d-none d-lg-flex flex-column justify-content-between p-5">
+            <a href="Index.html" class="auth-brand d-flex align-items-center gap-2">
+                <svg class="logo-marca" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M92.0 8.0L97.0 60.0L113.2 50.8L104.0 67.0L144.0 72.0L104.0 77.0L113.2 93.2L97.0 84.0L92.0 118.0L87.0 84.0L70.8 93.2L80.0 77.0L40.0 72.0L80.0 67.0L70.8 50.8L87.0 60.0Z"/><path d="M152.0 21.0L154.8 33.2L167.0 36.0L154.8 38.8L152.0 51.0L149.2 38.8L137.0 36.0L149.2 33.2Z"/><path d="M28.0 109.0L30.5 119.5L41.0 122.0L30.5 124.5L28.0 135.0L25.5 124.5L15.0 122.0L25.5 119.5Z"/><path d="M130 90C176 126 132 190 8 190C104 174 146 140 130 90Z"/><path d="M52 134C80 144 110 135 123 108C118 136 90 152 52 134Z"/></svg><span class="logo-texto">Planea</span>
+            </a>
+            <div>
+                <h2 class="display-6 fw-bold mb-3">Empieza a crear experiencias increíbles.</h2>
+                <p class="opacity-75 mb-4">Con tu cuenta podrás:</p>
+                <div class="d-grid gap-3">
+                    <div class="auth-beneficio"><i class="bi bi-plus-circle"></i><div><strong>Crear tus propios planes</strong><div class="small opacity-75">Con fecha, lugar, presupuesto y cupos.</div></div></div>
+                    <div class="auth-beneficio"><i class="bi bi-person-check"></i><div><strong>Unirte a planes de otros</strong><div class="small opacity-75">Según la disponibilidad de cupos.</div></div></div>
+                    <div class="auth-beneficio"><i class="bi bi-heart"></i><div><strong>Guardar tus favoritos</strong><div class="small opacity-75">Para no perderte nada.</div></div></div>
+                </div>
+            </div>
+            <p class="small opacity-50 mb-0">&copy; 2026 PLANEA</p>
+        </aside>
+
+        <!-- FORMULARIO -->
+        <section class="col-lg-7 d-flex align-items-center justify-content-center py-5 px-3">
+            <div class="auth-card auth-card-lg">
+                <a href="Index.html" class="logo-auth d-lg-none mb-4">
+                    <svg class="logo-marca" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M92.0 8.0L97.0 60.0L113.2 50.8L104.0 67.0L144.0 72.0L104.0 77.0L113.2 93.2L97.0 84.0L92.0 118.0L87.0 84.0L70.8 93.2L80.0 77.0L40.0 72.0L80.0 67.0L70.8 50.8L87.0 60.0Z"/><path d="M152.0 21.0L154.8 33.2L167.0 36.0L154.8 38.8L152.0 51.0L149.2 38.8L137.0 36.0L149.2 33.2Z"/><path d="M28.0 109.0L30.5 119.5L41.0 122.0L30.5 124.5L28.0 135.0L25.5 124.5L15.0 122.0L25.5 119.5Z"/><path d="M130 90C176 126 132 190 8 190C104 174 146 140 130 90Z"/><path d="M52 134C80 144 110 135 123 108C118 136 90 152 52 134Z"/></svg><span class="logo-texto">Planea</span>
+                </a>
+                <div class="mb-4">
+                    <h1 class="h2 fw-bold mb-2">Crea tu cuenta</h1>
+                    <p class="text-secondary mb-0">Es gratis y toma menos de un minuto.</p>
+                </div>
+
+                <div id="registroAlert"></div>
+                <form id="registroForm" class="needs-validation" novalidate>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" placeholder="¿Cómo te llamas?" minlength="2" maxlength="50" required autocomplete="given-name">
+                            <div class="invalid-feedback">Ingresa tu nombre (solo letras, mínimo 2).</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="apellido" class="form-label">Apellidos</label>
+                            <input type="text" class="form-control" id="apellido" placeholder="Tus apellidos" minlength="2" maxlength="60" required autocomplete="family-name">
+                            <div class="invalid-feedback">Ingresa tus apellidos (solo letras y espacios).</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="correoRegistro" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="correoRegistro" placeholder="ejemplo@correo.com" autocomplete="email" required>
+                            <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="fechaNacimiento" class="form-label">Fecha de nacimiento</label>
+                            <input type="date" class="form-control" id="fechaNacimiento" required autocomplete="bday">
+                            <div class="invalid-feedback">Ingresa una fecha válida (no futura).</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="contrasenaRegistro" class="form-label">Contraseña</label>
+                            <div class="input-icono">
+                                <input type="password" class="form-control pe-5" style="padding-left:.95rem;" id="contrasenaRegistro" placeholder="Mínimo 6 caracteres" autocomplete="new-password" minlength="6" required>
+                                <button type="button" class="toggle-pass" data-toggle-pass="contrasenaRegistro" aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button>
+                                <div class="invalid-feedback">Al menos 6 caracteres.</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="confirmarContrasena" class="form-label">Confirmar contraseña</label>
+                            <input type="password" class="form-control" id="confirmarContrasena" placeholder="Repite tu contraseña" autocomplete="new-password" minlength="6" required>
+                            <div class="invalid-feedback">Las contraseñas deben coincidir.</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between">
+                                <label for="descripcionRegistro" class="form-label">Sobre ti <span class="text-secondary fw-normal">(opcional)</span></label>
+                                <small class="text-secondary" id="contadorRegistro">0/250</small>
+                            </div>
+                            <textarea class="form-control" id="descripcionRegistro" rows="3" maxlength="250" placeholder="Cuéntanos brevemente sobre ti, tus intereses o qué tipo de planes te gustan."></textarea>
+                            <div class="invalid-feedback">La descripción no puede superar los 250 caracteres.</div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-planea btn-lg w-100 rounded-pill mt-4">Crear mi cuenta</button>
+                </form>
+
+                <p class="text-center mt-4 mb-0 text-secondary">
+                    ¿Ya tienes una cuenta? <a href="login.html" class="link-planea">Inicia sesión</a>
+                </p>
+                <div class="text-center mt-3">
+                    <a href="Index.html" class="text-secondary small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Volver al inicio</a>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
